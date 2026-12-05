@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Leeds in 2080</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Sibling to "Leeds in 2080: the tree palette". Same voice, grid, colours and map.
+   Map 1: climate twin. Map 2: where the climate suits a chosen species, now (outline) and later (Inca Orange). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b2522);--ink:light-dark(#2D3D39,#EFE7E5);--mute:light-dark(#6C7774,#ABB1B0);--rule:light-dark(#ABB1B0,#45524e);--panel:light-dark(#EFE7E5,#26322f);--pink:light-dark(#DFCECB,#33403c);--acc:#CD8161;
+--k0:var(--ink);--k1:color-mix(in srgb,var(--ink) 80%,var(--bg));--k2:color-mix(in srgb,var(--ink) 60%,var(--bg));--k3:color-mix(in srgb,var(--ink) 42%,var(--bg));--k4:color-mix(in srgb,var(--ink) 26%,var(--bg));--k5:color-mix(in srgb,var(--ink) 11%,var(--bg))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+p{margin:0 0 .8em;max-width:68ch}.cap{font-size:14px;color:var(--mute);line-height:1.45}
+.rule{border-top:.5px solid var(--ink)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+
+.top{padding-bottom:0}
+.kick{font:500 14px/1.3 Inter,system-ui,sans-serif;margin:0 0 12px;color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;border-top:2px solid var(--ink);padding-top:20px}
+h1{font-size:clamp(44px,6.4vw,84px);line-height:1}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;margin:28px 0 20px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:2px}
+.seg button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.atlas{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px 40px}
+.fig{position:relative;aspect-ratio:3700/2800;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;display:inline-block}
+.panel{background:var(--panel);padding:22px 22px 18px;align-self:start}
+.lab{font:500 14px/1.3 Inter,system-ui,sans-serif;color:var(--ink);margin:0 0 4px}
+.twin{font-size:clamp(40px,4.6vw,60px);line-height:1;font-weight:600;letter-spacing:-.03em;margin:4px 0 2px}
+.cty{font-size:17px;margin-bottom:14px}
+.q{font-size:15px;border-top:.5px solid var(--ink);padding-top:10px;margin:0 0 4px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;border-top:.5px solid var(--ink);padding-top:12px;margin-top:12px}
+.kf div{font-size:14px;line-height:1.3}.kf strong{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+@media(max-width:860px){.head,.atlas{grid-template-columns:minmax(0,1fr)}}
+
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 40px;margin-top:24px;align-items:start}
+.stick{position:sticky;top:16px}
+.det{background:var(--panel);padding:16px 18px;margin-bottom:12px}.det p{font-size:15px;margin:8px 0 0}.det .rc{font-size:13px;color:var(--mute);margin-top:8px}
+.det h3{font-size:24px;line-height:1.15}.det em{color:var(--mute)}
+.det .row{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:8px}
+.det .row strong{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chips button{font:500 14px/1 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:2px;padding:0 12px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sum{font-size:15px;margin:10px 0 0}
+.cat{border-top:.5px solid var(--ink);padding-top:14px;margin-top:26px}
+.cat h3{font-size:22px;line-height:1.15}.cat h3 .n{font-weight:400;color:var(--mute)}
+.cat>p{font-size:15px;margin:6px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.ex{grid-template-columns:minmax(0,1fr)}.stick{position:static}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:.5px solid var(--rule);padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;background:none;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--ink)}
+.card[aria-pressed=true]{background:var(--panel);border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+.more{font:500 14px/1 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:2px;padding:0 14px;min-height:40px;margin-top:12px;cursor:pointer}
+.card h4{font-size:17px;line-height:1.2}.card em{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+.tag{font:500 12px/1.3 Inter,system-ui,sans-serif;color:var(--mute);text-transform:none}
+.card p{font-size:14px;line-height:1.45;margin:0}
+.sub{font:500 13px/1.3 Inter,system-ui,sans-serif;margin:0 0 4px}
+.chg{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+.br{display:grid;grid-template-columns:3em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.br .t{position:relative;height:9px}
+.br .t i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}.br .t i.f{background:var(--rule)}
+.br .t s{position:absolute;top:4px;height:1px;background:var(--acc);text-decoration:none}
+.br .t s::before,.br .t s::after{content:"";position:absolute;top:-3px;width:1px;height:7px;background:var(--acc)}.br .t s::before{left:0}.br .t s::after{right:0}
+.br span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px;border-top:.5px solid var(--rule);padding-top:8px;margin-top:auto;gap:8px}
+.rec strong{display:block;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* habitats */
+.hab{margin-top:22px}
+.hr{display:grid;grid-template-columns:13em minmax(0,1fr);gap:6px 24px;border-top:.5px solid var(--rule);padding:12px 0}
+.hr h4{font-size:17px}.hr .meta{font-size:13px;color:var(--mute)}
+.hbar{display:flex;align-items:center;gap:2px;height:14px;margin:2px 0 8px}
+.hbar i{display:block;height:14px}.hbar .a{background:var(--acc)}.hbar .p{background:var(--ink)}.hbar .h{background:var(--rule)}
+.hl{font-size:14px;line-height:1.5}.hl b{font-weight:600}
+@media(max-width:700px){.hr{grid-template-columns:minmax(0,1fr)}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 48px;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;text-align:right;border-bottom:.5px solid var(--rule);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:500;border-bottom:1px solid var(--ink)}
+td small{display:block;color:var(--mute);font-size:13px;white-space:nowrap}
+td.v{white-space:nowrap;font-variant-numeric:tabular-nums}
+th.on,td.on{background:var(--panel)}td.on{font-weight:600}td.on small{font-weight:400}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:20px 32px;margin-top:20px}
+.take div{border-top:.5px solid var(--ink);padding-top:12px}.take h3{font-size:19px;margin-bottom:6px}.take p{font-size:16px}
+.pink{background:var(--pink)}
+.meth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:20px;font-size:15px}
+.meth h3{font-size:18px;margin:0 0 8px}.meth p,.meth li{font-size:15px;line-height:1.5}
+.meth ul{margin:0;padding-left:1.1em}.meth li{margin-bottom:6px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.meth{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <p class="kick">A companion to <a href="https://ollicle81.github.io/leeds-2080-tree-palette/">Leeds in 2080: the tree palette</a></p>
+  <div class="head">
+    <h1>Wild Leeds in 2080</h1>
+    <p class="lead">By 2080 Leeds’ climate will most resemble today’s Nantes. We modelled 671 birds, butterflies, dragonflies, bees and hoverflies to see who that climate suits, and what habitats they will need.</p>
+  </div>
+  <div class="ctl" role="group" aria-label="Scenario">
+    <div class="seg" id="per"><button data-v="2041-2060">By 2060</button><button data-v="2061-2080" aria-pressed="true">By 2080</button><button data-v="2081-2100">By 2100</button></div>
+    <div class="seg" id="ssp"><button data-v="ssp245" aria-pressed="true">Middle road</button><button data-v="ssp585">High emissions</button></div>
+  </div>
+  <div class="atlas">
+    <div>
+      <div class="fig"><svg id="map" role="img" preserveAspectRatio="xMidYMid meet" aria-label="Map of Europe shaded by how closely each place’s present climate matches Leeds’ future climate"></svg><div class="load" id="load">Loading the map…</div></div>
+      <div class="legend" id="legend"></div>
+      <p class="cap" style="margin-top:8px">Stronger shading marks a present-day climate closer to Leeds’ future climate, averaged across 10 climate models. The orange line joins Leeds to its closest match.</p>
+    </div>
+    <aside class="panel" aria-live="polite">
+      <p class="lab" id="plab">Closest twin city</p>
+      <div class="twin" id="twin">–</div><div class="cty" id="cty"></div>
+      <p class="q" id="qual"></p>
+      <div class="kf" id="kf"></div>
+    </aside>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="rule"></div>
+  <h2 style="margin-top:20px" id="exh">Who moves in, who moves out</h2>
+  <p style="margin-top:16px" id="exp">Pick any species to see where Europe’s climate suits it today, where it will suit it later, and where it has actually been recorded. Cards re-sort with the scenario at the top of the page.</p>
+  <div class="ex">
+    <div class="stick">
+      <div class="det" id="det" aria-live="polite"></div>
+      <div class="fig"><svg id="smap" role="img" preserveAspectRatio="xMidYMid meet" aria-label="Map of where the climate suits the selected species"></svg></div>
+      <div class="legend"><span id="lgf">Climate score by 2080:</span><span><i style="background:var(--acc);opacity:.3"></i>50+</span><span><i style="background:var(--acc);opacity:.55"></i>75+</span><span><i style="background:var(--acc);opacity:.85"></i>90+</span><span><i style="background:none;border:1.5px solid var(--ink)"></i>50+ in 1970–2000</span><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="dots" checked style="accent-color:var(--ink);width:16px;height:16px;margin:0">Squares where it was recorded, 1990–2025</label></div>
+      <p class="cap" style="margin-top:6px">A score of 50 or more counts as suitable. The model maps climate only: shading is where the climate suits a species, not where it lives.</p>
+    </div>
+    <div>
+      <div class="chips" id="chips" role="group" aria-label="Wildlife group"></div>
+      <p class="sum" id="sum"></p>
+      <div id="cats"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rule"></div>
+  <h2 style="margin-top:20px" id="habh">Habitats to create now</h2>
+  <p style="margin-top:16px" id="habp"></p>
+  <div class="hab" id="hab"></div>
+  <p class="cap">Featured species only, each tied to the habitat it depends on most. Habitat names follow the broad habitat types in the statutory biodiversity metric; hedgerows and rivers are scored in its separate modules. Orange: could arrive or gaining. Dark: under pressure. Grey: holding.</p>
+</div></section>
+
+<section class="band pink"><div class="wrap">
+  <h2>On the drawing board</h2>
+  <div class="take">
+    <div><h3>Build wetland with a future</h3><p>Among the featured species, wetlands, ponds and rivers draw more newcomers and gainers than any other habitat: egrets, Cetti’s warbler, southern dragonflies and damselflies. Shallow, varied water with reedbed and drawdown margins is worth designing in now.</p></div>
+    <div><h3>Guard the cold, wet uplands</h3><p>The clearest losers live on the moors above Leeds: red grouse, bilberry and heath bumblebees, common hawker, black darter, bog hoverflies. Their climate is moving north. Keeping peat wet and intact is one of the few levers that may buy them time.</p></div>
+    <div><h3>Climate isn’t always the limit</h3><p>Turtle dove, nightingale and lesser spotted woodpecker find Leeds’ future climate suitable, and curlew holds steady. All are declining for other reasons. Habitat quantity and quality, the thing BNG pays for, is their real bottleneck.</p></div>
+    <div><h3>Small features, big newcomers</h3><p>Bare sandy banks, deadwood, bramble, ivy and white bryony score little in the metric. They are exactly what newcomer bees need, from the ivy bee, which reached Britain in 2001 and is already here, to the violet carpenter bee. Add them as design details, not afterthoughts.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="rule"></div>
+  <div class="two">
+    <div>
+      <h2 style="margin-top:20px">Milder winters, drier summers</h2>
+      <p style="margin-top:16px">Two shifts drive most of the change. Milder winters let southern insects and birds survive the cold months. Drier, hotter summers shrink ponds and dry out bog, which hits upland specialists hardest.</p>
+      <p class="cap">“Now” is the 1970–2000 average that the models are trained on. Leeds has already warmed since then, which is partly why some newcomers are already here.</p>
+    </div>
+    <div style="overflow-x:auto">
+      <table id="ctab"><thead></thead><tbody></tbody></table>
+      <p class="cap" id="tcap" style="margin-top:8px"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rule"></div>
+  <h2 style="margin-top:20px">Method and caveats</h2>
+  <div class="meth">
+    <div>
+      <h3>Where the species data come from</h3>
+      <p>GBIF occurrence records from 1990 to 2025, gridded into squares of about 0.35° (roughly 25 by 40 km) across Europe, for every bird, butterfly, dragonfly and damselfly, bee and hoverfly recorded within 30 km of Leeds or of six twin cities in western France (Nantes, Bordeaux, Rennes, Angers, Rouen and Caen) since 2000. Vagrants were removed, leaving <span id="nmod">671</span> species.</p>
+      <h3 style="margin-top:16px">How each species was modelled</h3>
+      <p>For each species, squares where it was recorded twice or more were compared with squares where its group was recorded but it was not. A regression on five climate measures (summer warmth, winter cold, seasonality, annual rain and dry-season rain) gives a climate suitability score from 0 to 100. Recording effort is included in the model, so heavily recorded places such as Britain don’t look better for wildlife than they are. The median model separates recorded from unrecorded squares with an AUC of <span id="auc">0.94</span>.</p>
+      <p>The models were then run on Leeds’ climate for 1970–2000 and for each of the 10 CMIP6 climate models used for the twin cities. A species counts as suited where the score is 50 or more. Every species recorded around Leeds most years scores 50 or more today, a useful check.</p>
+      <h3 style="margin-top:16px">How the groups are set</h3>
+      <p>“Recorded most years” means at least 12 of 26 years for birds (4 for insects, which are recorded less often). Under pressure: the median score falls by 20 points or more, or fewer than half the models rate Leeds suitable. Gaining: it rises by 15 points or more. Could arrive: not yet recorded most years, recorded in at least two twin cities, and at least 6 of 10 models rate Leeds suitable. Headline counts of arrivals leave out escaped cage birds, seabirds and passage migrants.</p>
+    </div>
+    <div>
+      <h3>Read with care</h3>
+      <ul>
+        <li>This models climate only. Habitat, food plants, dispersal, pesticides, disease and persecution decide whether a species actually arrives or stays.</li>
+        <li>Range maps show where the climate suits a species, not where it lives. Some, such as the short-toed treecreeper, rarely cross the sea.</li>
+        <li>Bird records are year-round, so they mix breeding, wintering and passage birds. Featured birds were chosen from breeding species.</li>
+        <li>French recording of bees and hoverflies is thin. Treat insect results, especially hoverflies, as a direction of travel rather than a forecast.</li>
+        <li>An 18 km climate grid misses the urban heat island and the cool microclimates of north-facing slopes and bogs.</li>
+        <li>Featured species and their habitats were chosen by hand to show the range of results. Habitat counts describe that selection, not all 671 species.</li>
+      </ul>
+      <h3 style="margin-top:16px">Sources</h3>
+      <ul>
+        <li><a href="https://www.gbif.org">GBIF.org</a> occurrence records and maps API, accessed 5 December 2026</li>
+        <li><a href="https://www.worldclim.org/data/cmip6/cmip6climate.html">WorldClim 2.1 and CMIP6 downscaled data</a>, Fick and Hijmans (2017)</li>
+        <li><a href="https://www.gov.uk/government/publications/statutory-biodiversity-metric-tools-and-guides">Statutory biodiversity metric</a>, Defra, for habitat type names</li>
+        <li><a href="https://www.naturalearthdata.com">Natural Earth</a> base map and cities</li>
+      </ul>
+    </div>
+  </div>
+  <footer style="margin-top:32px">Built on 5 December 2026 from free, open data. Companion to <a href="https://ollicle81.github.io/leeds-2080-tree-palette/">Leeds in 2080: the tree palette</a>.</footer>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state = {ssp: 'ssp245', per: '2061-2080', grp: 'All', sel: null, open: new Set(), dots: true};
+const SHOW = 6;
+const PERL = {'2041-2060': 'By 2060', '2061-2080': 'By 2080', '2081-2100': 'By 2100'};
+const YR = {'2041-2060': '2060', '2061-2080': '2080', '2081-2100': '2100'};
+const SNAMES = ['Very close', 'Close', 'Similar', 'Fairly different', 'Different', 'Very different'];
+const GRPS = ['All', 'Birds', 'Butterflies', 'Dragonflies', 'Bees', 'Hoverflies'];
+const ONE = {Birds: 'Bird', Butterflies: 'Butterfly', Dragonflies: 'Dragonfly', Bees: 'Bee', Hoverflies: 'Hoverfly'};
+const CATS = [
+  ['pressure', 'Under pressure', 'Recorded around Leeds most years, but its climate score falls by 20 points or more, or fewer than half the models still rate Leeds suitable.'],
+  ['arriving', 'Could arrive', 'Not yet recorded around Leeds most years. Recorded around the twin cities, and at least 6 of 10 models rate Leeds’ climate suitable.'],
+  ['gaining', 'Gaining', 'Already here, and its climate score rises by 15 points or more.'],
+  ['holding', 'Holding', 'Already here, and its climate score stays within those limits.'],
+  ['not yet', 'Still out of reach', 'Leeds’ climate still falls short for these in this scenario.']
+];
+const CATL = Object.fromEntries(CATS.map(c => [c[0], c[1]]));
+let D = null; const R = {};
+const key = () => state.ssp + '_' + state.per;
+const ns = 'vector-effect="non-scaling-stroke"';
+
+const legend = () => { $('#legend').innerHTML = SNAMES.map((n, i) => `<span><i style="background:var(--k${i})"></i>${n}</span>`).join(''); };
+
+const base = (vm, fill) => `<path d="${vm.grat}" fill="none" stroke="var(--rule)" stroke-width=".5" ${ns}/><path d="${vm.land}" fill="${fill}"/>`;
+const lbl = (k, W, t, x, y, a) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${(W < 520 ? 13 : 15) * k}" font-weight="600" fill="var(--ink)" stroke="var(--bg)" stroke-width="${4 * k}" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`;
+
+const sv = $('#map');
+const drawMap = () => {
+  if (!D) return;
+  const vm = D.vm, sc = D.scenarios[key()], W = sv.clientWidth || 800, k = vm.w / W;
+  let h = base(vm, 'var(--k5)');
+  for (let i = 4; i >= 0; i--) h += `<path d="${vm.bands[key()][i]}" fill="var(--k${i})" stroke="var(--k${i})" stroke-width=".4" ${ns}/>`;
+  h += `<path d="${vm.borders}" fill="none" stroke="var(--bg)" stroke-width=".8" stroke-linejoin="round" ${ns}/>`;
+  h += `<path d="${vm.coast}" fill="none" stroke="var(--ink)" stroke-width=".7" stroke-linejoin="round" ${ns}/>`;
+  sc.top.slice(1, 5).forEach(t => { h += `<circle cx="${t.xy[0]}" cy="${t.xy[1]}" r="${3.5 * k}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" ${ns}/>`; });
+  const [lx, ly] = D.leeds_xy, t0 = sc.top[0], [tx, ty] = t0.xy;
+  const mx = (lx + tx) / 2, my = (ly + ty) / 2, dx = tx - lx, dy = ty - ly;
+  h += `<path d="M${lx} ${ly}Q${mx - dy * .22} ${my + dx * .22} ${tx} ${ty}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" ${ns}/>`;
+  h += `<circle cx="${lx}" cy="${ly}" r="${6 * k}" fill="var(--bg)" stroke="var(--acc)" stroke-width="2.5" ${ns}/>`;
+  h += `<circle cx="${tx}" cy="${ty}" r="${7 * k}" fill="var(--acc)" stroke="var(--bg)" stroke-width="1.5" ${ns}/>`;
+  h += lbl(k, W, 'Leeds', lx - 11 * k, ly - 9 * k, 'end') + lbl(k, W, t0.name, tx - 12 * k, ty + 5 * k, 'end');
+  sv.setAttribute('viewBox', `0 0 ${vm.w} ${vm.h}`); sv.innerHTML = h;
+};
+
+const sm = $('#smap');
+const getRange = async kk => {
+  if (!R[kk]) R[kk] = fetch(`ranges/${kk}.json`).then(r => r.json()).catch(() => null);
+  return R[kk];
+};
+const drawSpecies = async () => {
+  if (!D || !state.sel) return;
+  const s = D.species.find(x => x.k === state.sel), vm = D.vm, W = sm.clientWidth || 600, k = vm.w / W;
+  const want = state.sel + key();
+  const r = await getRange(state.sel);
+  if (want !== state.sel + key()) return;
+  let h = base(vm, 'var(--k5)');
+  if (r) {
+    [.3, .55, .85].forEach((o, i) => { h += `<path d="${r[key()][i]}" fill="var(--acc)" fill-opacity="${o}" fill-rule="evenodd"/>`; });
+    h += `<path d="${vm.borders}" fill="none" stroke="var(--bg)" stroke-width=".8" stroke-linejoin="round" ${ns}/>`;
+    h += `<path d="${vm.coast}" fill="none" stroke="var(--rule)" stroke-width=".7" stroke-linejoin="round" ${ns}/>`;
+    if (state.dots) { let d = ''; const rr = 1.3 * k; for (let i = 0; i < r.rec.length; i += 2) d += `M${r.rec[i] - rr} ${r.rec[i + 1]}h${2 * rr}`; h += `<path d="${d}" stroke="var(--ink)" stroke-width="${2.6 * k}" stroke-opacity=".55"/>`; }
+    h += `<path d="${r.now[0]}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round" ${ns}/>`;
+  }
+  const [lx, ly] = D.leeds_xy;
+  h += `<circle cx="${lx}" cy="${ly}" r="${6 * k}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5" ${ns}/>`;
+  h += lbl(k, W, 'Leeds', lx - 11 * k, ly - 9 * k, 'end');
+  sm.setAttribute('viewBox', `0 0 ${vm.w} ${vm.h}`); sm.innerHTML = h;
+  sm.setAttribute('aria-label', `Map of where the climate suits the ${s.n} in 1970–2000 and ${PERL[state.per].toLowerCase()}`);
+};
+
+const sign = (v, u) => (v > 0 ? '+' : v < 0 ? '−' : '±') + (u.includes('°') ? Math.abs(v).toFixed(1) : Math.abs(v)) + u;
+const fmtT = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + ' °C';
+const pct = v => Math.round(v * 100);
+
+const panel = () => {
+  const sc = D.scenarios[key()], t = sc.top[0], T = D.totals[key()].All;
+  const pers = Object.keys(PERL), pi = pers.indexOf(state.per);
+  const prev = pi > 0 ? D.scenarios[state.ssp + '_' + pers[pi - 1]].top[0].name : null;
+  $('#plab').textContent = `Closest twin city ${PERL[state.per].toLowerCase()}` + (prev === t.name ? `, unchanged from ${PERL[pers[pi - 1]].slice(3)}` : '');
+  $('#twin').textContent = t.name; $('#cty').textContent = t.country;
+  $('#twin').animate?.([{opacity: .2}, {opacity: 1}], {duration: 400});
+  $('#qual').textContent = `Runners-up: ${sc.top.slice(1, 4).map(x => x.name).join(', ')}. Of ${T.modelled} species modelled, ${T.present} are recorded around Leeds most years.`;
+  const kf = [['Under pressure', T.pressure, `of ${T.present} regulars`], ['Could arrive', T.arriving, 'from the twin region'],
+    ['Holding', T.holding, 'regulars'], ['Gaining', T.gaining, 'regulars']];
+  $('#kf').innerHTML = kf.map(([l, v, s]) => `<div>${l}<strong>${v}</strong>${s}</div>`).join('');
+};
+
+const words = () => {
+  const yr = YR[state.per], t = D.scenarios[key()].top[0];
+  const road = state.ssp === 'ssp245' ? 'on a middle-road emissions path' : 'on a high-emissions path';
+  $('h1').textContent = `Wild Leeds in ${yr}`;
+  $('.lead').textContent = `By ${yr}, ${road}, Leeds’ climate will most resemble today’s ${t.name}${t.country !== 'France' ? ' in ' + t.country : ''}. We modelled ${D.meta.modelled} birds, butterflies, dragonflies, bees and hoverflies to see who that climate suits, and what habitats they will need.`;
+  $('#lgf').textContent = `Climate score ${PERL[state.per].toLowerCase()}:`;
+  $('#habh').textContent = `Habitats to create now for ${yr}`;
+  $('#nmod').textContent = D.meta.modelled; $('#auc').textContent = D.meta.auc.toFixed(2);
+};
+
+const chips = () => {
+  $('#chips').innerHTML = GRPS.map(g => `<button data-g="${g}" aria-pressed="${g === state.grp}">${g === 'All' ? 'All groups' : g}</button>`).join('');
+};
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.grp = b.dataset.g; chips(); explorer();
+});
+
+const bar = (l, v, cls, rng) => `<div class="br"><span>${l}</span><span class="t"><i class="${cls}" style="width:${Math.max(v * 100, 1)}%"></i>${rng ? `<s style="left:${rng[0] * 100}%;width:${Math.max((rng[1] - rng[0]) * 100, .5)}%"></s>` : ''}</span><span>${pct(v)}</span></div>`;
+const card = s => {
+  const [med, lo, hi] = s.s[key()], d = pct(med) - pct(s.now);
+  return `<article class="card" role="button" tabindex="0" data-k="${s.k}" aria-pressed="${s.k === state.sel}">
+    <div><span class="tag">${ONE[s.g]} · ${esc(s.h)}</span><h4>${esc(s.n)}</h4><em>${esc(s.l)}</em></div>
+    <div><p class="sub">Climate score in Leeds <span class="chg">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d)}</span></p>
+    ${bar('Now', s.now, 'f')}${bar(YR[state.per], med, '', [lo, hi])}</div>
+  </article>`;
+};
+
+const explorer = () => {
+  const T = D.totals[key()][state.grp];
+  const who = state.grp === 'All' ? 'all five groups' : state.grp.toLowerCase();
+  $('#sum').textContent = `Across ${who}: ${T.modelled} species modelled, ${T.present} recorded around Leeds most years. ${PERL[state.per]} on the ${state.ssp === 'ssp245' ? 'middle road' : 'high-emissions path'}, ${T.pressure} come under pressure and ${T.arriving} could arrive. The cards show ${state.grp === 'All' ? 'a selection' : 'a selection of ' + state.grp.toLowerCase()}.`;
+  const list = D.species.filter(s => state.grp === 'All' || s.g === state.grp);
+  $('#cats').innerHTML = CATS.map(([c, h, p]) => {
+    const xs = list.filter(s => s.c[key()] === c);
+    if (!xs.length) return '';
+    xs.sort((a, b) => (b.s[key()][0] - b.now) - (a.s[key()][0] - a.now));
+    if (c === 'pressure') xs.reverse();
+    const all = state.open.has(c) || xs.length <= SHOW + 1;
+    const shown = all ? xs : xs.slice(0, SHOW);
+    const more = xs.length > SHOW + 1 ? `<button class="more" data-c="${c}" aria-expanded="${all}">${all ? 'Show fewer' : `Show all ${xs.length}`}</button>` : '';
+    return `<div class="cat"><h3>${h} <span class="n">${xs.length}</span></h3><p>${p}</p><div class="cards">${shown.map(card).join('')}</div>${more}</div>`;
+  }).join('');
+  if (!list.some(s => s.k === state.sel)) {
+    const first = list.find(s => s.c[key()] === 'pressure') || list.find(s => s.c[key()] === 'arriving') || list[0];
+    state.sel = first.k; $('#cats').querySelector(`[data-k="${first.k}"]`)?.setAttribute('aria-pressed', 'true');
+  }
+  detail(); drawSpecies();
+};
+const pick = e => {
+  const m = e.target.closest('.more');
+  if (m) { const c = m.dataset.c; state.open.has(c) ? state.open.delete(c) : state.open.add(c); explorer(); if (!state.open.has(c)) m.closest('.cat')?.scrollIntoView({block: 'start'}); return; }
+  const b = e.target.closest('.card'); if (!b) return;
+  state.sel = +b.dataset.k;
+  $('#cats').querySelectorAll('.card').forEach(x => x.setAttribute('aria-pressed', x === b));
+  detail(); drawSpecies();
+  if (matchMedia('(max-width:1000px)').matches) { const dt = $('#det'), r = dt.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .4) dt.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+};
+$('#cats').addEventListener('click', pick);
+$('#dots').addEventListener('change', e => { state.dots = e.target.checked; drawSpecies(); });
+$('#cats').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); pick(e); } });
+
+const detail = () => {
+  const s = D.species.find(x => x.k === state.sel); if (!s) return;
+  const [med, lo, hi, ag] = s.s[key()];
+  $('#det').innerHTML = `<p class="lab">${esc(CATL[s.c[key()]])} · ${ONE[s.g]} · ${esc(s.h)}</p><h3>${esc(s.n)}</h3><em>${esc(s.l)}</em>
+    <p>${esc(s.note)}</p>
+    <div class="row"><span><strong>${pct(s.now)}</strong>climate score now</span><span><strong>${pct(med)}</strong>${PERL[state.per].toLowerCase()} (models range ${pct(lo)} to ${pct(hi)})</span><span><strong>${ag}/10</strong>models rate Leeds suitable</span></div>
+    <p class="rc">GBIF records since 2000: ${s.rec.leeds.toLocaleString('en-GB')} within 30 km of Leeds, in ${s.yrs} of 26 years; ${s.rec.twins.toLocaleString('en-GB')} around ${s.rec.places} of the 6 twin cities.</p>`;
+};
+
+const table = () => {
+  const pers = ['2041-2060', '2061-2080', '2081-2100'];
+  const rows = [['Warmest month, daily high', 'summerMax', 'T'], ['Coldest month, nightly low', 'winterMin', 'T'], ['Annual mean', 'annualMean', 'T'],
+    ['Summer rain (warmest quarter)', 'summerRain', 'R'], ['Winter rain (coldest quarter)', 'winterRain', 'R'], ['Annual rain', 'annualRain', 'R']];
+  $('#ctab thead').innerHTML = `<tr><th>Leeds</th><th>Now</th>${pers.map(p => `<th class="${p === state.per ? 'on' : ''}">${PERL[p]}</th>`).join('')}</tr>`;
+  $('#ctab tbody').innerHTML = rows.map(([l, k, u]) => {
+    const now = D.scenarios[state.ssp + '_' + pers[0]].deltas[k].now;
+    const cells = pers.map(p => {
+      const d = D.scenarios[state.ssp + '_' + p].deltas[k];
+      const m = v => (v < 0 ? '−' : '') + Math.abs(v), mt = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+      const rng = u === 'T' ? `${mt(d.lo)} to ${mt(d.hi)}` : `${m(d.lo)} to ${m(d.hi)}%`;
+      return `<td class="v${p === state.per ? ' on' : ''}">${u === 'T' ? sign(d.d, ' °C') : sign(d.d, '%')}<small>${rng}</small></td>`;
+    }).join('');
+    return `<tr><td>${l}</td><td class="v">${u === 'T' ? fmtT(now) : now + ' mm'}</td>${cells}</tr>`;
+  }).join('');
+  $('#tcap').textContent = `Change from the 1970–2000 average, ${state.ssp === 'ssp245' ? 'middle road (SSP2-4.5)' : 'high emissions (SSP5-8.5)'}. Small figures show the range across the 10 climate models.`;
+};
+
+const habitats = () => {
+  const by = {};
+  D.species.forEach(s => {
+    const c = s.c[key()], o = by[s.h] ||= {a: [], p: [], h: []};
+    if (c === 'arriving' || c === 'gaining') o.a.push(s.n); else if (c === 'pressure') o.p.push(s.n); else if (c === 'holding') o.h.push(s.n);
+  });
+  const rows = Object.entries(by).sort((x, y) => (y[1].a.length + y[1].p.length) - (x[1].a.length + x[1].p.length));
+  const max = Math.max(...rows.map(([, o]) => o.a.length + o.p.length + o.h.length));
+  const nA = D.species.filter(s => ['arriving', 'gaining'].includes(s.c[key()])).length, nP = D.species.filter(s => s.c[key()] === 'pressure').length;
+  $('#habp').textContent = `${nA} of the ${D.species.length} featured species could arrive or are gaining ${PERL[state.per].toLowerCase()}, and ${nP} are under pressure. The habitat they depend on tells you what to build, and what to protect.`;
+  const w = n => `${n / max * 100}%`;
+  $('#hab').innerHTML = rows.map(([h, o]) => `<div class="hr"><div><h4>${esc(h)}</h4><span class="meta">${o.a.length} in, ${o.p.length} under pressure, ${o.h.length} holding</span></div>
+    <div><div class="hbar"><i class="a" style="width:${w(o.a.length)}"></i><i class="p" style="width:${w(o.p.length)}"></i><i class="h" style="width:${w(o.h.length)}"></i></div>
+    <div class="hl">${o.a.length ? `<b>In:</b> ${o.a.map(esc).join(', ')}. ` : ''}${o.p.length ? `<b>Under pressure:</b> ${o.p.map(esc).join(', ')}.` : ''}</div></div></div>`).join('');
+};
+
+const render = () => { words(); panel(); table(); explorer(); habitats(); drawMap(); };
+const seg = (id, k) => $(id).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state[k] = b.dataset.v;
+  $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (D) render();
+});
+seg('#per', 'per'); seg('#ssp', 'ssp');
+new ResizeObserver(drawMap).observe(sv);
+new ResizeObserver(() => drawSpecies()).observe(sm);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { legend(); drawMap(); drawSpecies(); });
+
+(async () => {
+  legend(); chips();
+  try {
+    const res = await fetch('data.json');
+    const reader = res.body.getReader(); const chunks = []; let n = 0;
+    for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); n += value.length; $('#load').textContent = `Loading the map… ${Math.round(n / 1024)} KB`; }
+    const buf = new Uint8Array(n); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+    D = JSON.parse(new TextDecoder().decode(buf));
+    $('#load').remove();
+    if (document.fonts) document.fonts.ready.then(() => { drawMap(); drawSpecies(); });
+    render();
+  } catch (e) { $('#load').textContent = 'The data could not load. Refresh the page to try again.'; console.error(e); }
+})();
+}
+</script>
+</body>
+</html>
