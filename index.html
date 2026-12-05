@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leeds in 2080</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical manual from a landscape practice, calm and exact
+   IDEA a climate-analogue atlas plate: Europe gridded, Leeds tied to its future twin
+   PICTURE pixel map of climate likeness to future Leeds, Inca Orange line to the twin
+   COLOUR white ground, Mallard Green ink and ramp, Potters Pink panels, Inca Orange marks only
+   TYPE Inter 600 headlines, Inter 400 text, Inter 500 labels
+   LAYOUT laptop: title across, map left with finding panel right; phone: title, map, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b2522);--ink:light-dark(#2D3D39,#EFE7E5);--mute:light-dark(#6C7774,#ABB1B0);--rule:light-dark(#ABB1B0,#45524e);--panel:light-dark(#EFE7E5,#26322f);--pink:light-dark(#DFCECB,#33403c);--acc:#CD8161;
+--k0:var(--ink);--k1:color-mix(in srgb,var(--ink) 80%,var(--bg));--k2:color-mix(in srgb,var(--ink) 60%,var(--bg));--k3:color-mix(in srgb,var(--ink) 42%,var(--bg));--k4:color-mix(in srgb,var(--ink) 26%,var(--bg));--k5:color-mix(in srgb,var(--ink) 11%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+p{margin:0 0 .8em;max-width:68ch}.cap{font-size:14px;color:var(--mute);line-height:1.45}
+.rule{border-top:.5px solid var(--ink)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:0}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;border-top:2px solid var(--ink);padding-top:20px}
+h1{font-size:clamp(44px,6.4vw,84px);line-height:1}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;margin:28px 0 20px}
+.seg{display:flex;border:1px solid var(--ink);border-radius:2px}
+.seg button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.atlas{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px 40px}
+.fig{position:relative;aspect-ratio:3700/2800;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;display:inline-block}
+.panel{background:var(--panel);padding:22px 22px 18px;align-self:start}
+.lab{font:500 14px/1.3 Inter,system-ui,sans-serif;color:var(--ink);margin:0 0 4px}
+.twin{font-size:clamp(40px,4.6vw,60px);line-height:1;font-weight:600;letter-spacing:-.03em;margin:4px 0 2px}
+.cty{font-size:17px;margin-bottom:14px}
+.votes{margin:6px 0 14px}.vr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.vr b{display:block;height:10px;background:var(--ink)}.vr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.q{font-size:15px;border-top:.5px solid var(--ink);padding-top:10px;margin:0 0 4px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;border-top:.5px solid var(--ink);padding-top:12px;margin-top:12px}
+.kf div{font-size:14px;line-height:1.3}.kf strong{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+@media(max-width:860px){.head,.atlas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="head">
+    <h1>Leeds in 2080</h1>
+    <p class="lead">Leeds’ climate is moving south. By 2080 it will most resemble today’s Nantes. The trees we plant this decade will grow up in that climate.</p>
+  </div>
+  <div class="ctl" role="group" aria-label="Scenario">
+    <div class="seg" id="per"><button data-v="2041-2060">By 2060</button><button data-v="2061-2080" aria-pressed="true">By 2080</button><button data-v="2081-2100">By 2100</button></div>
+    <div class="seg" id="ssp"><button data-v="ssp245" aria-pressed="true">Middle road</button><button data-v="ssp585">High emissions</button></div>
+  </div>
+  <div class="atlas">
+    <div>
+      <div class="fig" id="mapbox"><svg id="map" role="img" preserveAspectRatio="xMidYMid meet" aria-label="Map of Europe shaded by how closely each place’s present climate matches Leeds’ future climate"></svg><div class="load" id="load">Loading the map…</div></div>
+      <div class="legend" id="legend"></div>
+      <p class="cap" style="margin-top:8px">Climate data are on an 18 km grid, smoothed into contours. Stronger shading marks a present-day climate closer to Leeds’ future climate, averaged across 10 climate models. The orange line joins Leeds to its closest match to that 10-model average. Each model’s own pick is counted in the votes.</p>
+    </div>
+    <aside class="panel" aria-live="polite">
+      <p class="lab" id="plab">Closest twin city</p>
+      <div class="twin" id="twin">–</div><div class="cty" id="cty"></div>
+      <p class="lab">How the 10 climate models vote</p>
+      <div class="votes" id="votes"></div>
+      <p class="q" id="qual"></p>
+      <div class="kf" id="kf"></div>
+    </aside>
+  </div>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 48px;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;text-align:right;border-bottom:.5px solid var(--rule);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:500;border-bottom:1px solid var(--ink)}
+td small{display:block;color:var(--mute);font-size:13px;white-space:nowrap}
+td.v{white-space:nowrap;font-variant-numeric:tabular-nums}
+th.on,td.on{background:var(--panel)}td.on{font-weight:600}td.on small{font-weight:400}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="rule"></div>
+  <div class="two">
+    <div>
+      <h2 style="margin-top:20px">Wetter winters, drier summers</h2>
+      <p style="margin-top:16px">Leeds doesn’t just get warmer. Its rain moves from summer into winter. A street tree in <span id="streetyr">2080</span> may stand in waterlogged soil in January and face drought in August.</p>
+      <p>That is the real test for a planting palette. Most trees cope with one stress or the other, and few cope with both.</p>
+      <p class="cap"><span id="lat">Nantes sits about 6.6° further south</span>, so its winter days are longer. Climate twins match temperature and rain, not daylight, soils or the odd severe cold snap.</p>
+    </div>
+    <div class="scroll" style="overflow-x:auto">
+      <table id="ctab"><thead></thead><tbody></tbody></table>
+      <p class="cap" id="tcap" style="margin-top:8px"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.groups{display:grid;gap:40px;margin-top:28px}
+.gh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px;border-top:.5px solid var(--ink);padding-top:14px;margin-bottom:16px}
+.gh h3{font-size:24px;line-height:1.15}.gh p{margin:0;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gh .n{font-weight:400;color:var(--mute)}.chg{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:.5px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:10px}
+.card.hi{background:var(--panel);border-color:var(--panel)}
+.card h4{font-size:19px;line-height:1.2}.card em{color:var(--mute);font-size:15px;display:block;margin-top:2px}
+.card p{font-size:15px;line-height:1.45;margin:0}
+.sub{font:500 13px/1.3 Inter,system-ui,sans-serif;margin:0 0 4px}
+.br{display:grid;grid-template-columns:3em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.br i{display:block;height:9px;background:var(--ink)}.br i.f{background:var(--rule)}.br span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tol{display:grid;grid-template-columns:5.6em auto minmax(0,1fr);gap:4px 8px;align-items:center;font-size:13px}
+.dots{display:flex;gap:3px}.dots i{width:10px;height:10px;border:1px solid var(--ink);border-radius:50%}.dots i.on{background:var(--ink)}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;border-top:.5px solid var(--rule);padding-top:8px;margin-top:auto}
+.rec strong{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.gh{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rule"></div>
+  <h2 style="margin-top:20px" id="palh">The 2080 tree palette</h2>
+  <p style="margin-top:16px" id="palp">Twenty-eight trees in four groups, sorted by the EU-Trees4F climate model. Tolerance scores run from one (poor) to five (excellent).</p>
+  <div class="groups" id="groups"></div>
+</div></section>
+
+<style>
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:20px 32px;margin-top:20px}
+.take div{border-top:.5px solid var(--ink);padding-top:12px}.take h3{font-size:19px;margin-bottom:6px}.take p{font-size:16px}
+.pink{background:var(--pink)}
+</style>
+<section class="band pink"><div class="wrap">
+  <h2>On the drawing board</h2>
+  <div class="take">
+    <div><h3>Check the soil before the species</h3><p>Most newcomers from the twin cities, such as holm oak, sweet chestnut and strawberry tree, score close to one out of five for waterlogging. Plant them on free-draining ground, never in a wet tree pit.</p></div>
+    <div><h3>Use both-ways trees where water collects</h3><p>SuDS, rain gardens and low streets flood in winter and bake in summer. That’s where swamp cypress, London plane and honey locust earn their place.</p></div>
+    <div><h3>Keep the oaks, rethink the birch</h3><p>English and sessile oak hold steady to 2095 in both scenarios. Birch and rowan, staples of northern schemes, lose ground every decade.</p></div>
+    <div><h3>Spread the risk</h3><p>The models disagree on detail, so no single species is a safe bet. A wide mix of holders, newcomers and both-ways trees is the robust answer.</p></div>
+  </div>
+</div></section>
+
+<style>
+.meth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:20px;font-size:15px}
+.meth h3{font-size:18px;margin:0 0 8px}.meth p,.meth li{font-size:15px;line-height:1.5}
+.meth ul{margin:0;padding-left:1.1em}.meth li{margin-bottom:6px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.meth{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="rule"></div>
+  <h2 style="margin-top:20px">Method and caveats</h2>
+  <div class="meth">
+    <div>
+      <h3>How the twins were found</h3>
+      <p>Leeds’ future climate comes from WorldClim 2.1 downscaled projections from 10 CMIP6 climate models (ACCESS-CM2, CMCC-ESM2, CNRM-CM6-1-HR, EC-Earth3-Veg, HadGEM3-GC31-LL, IPSL-CM6A-LR, MIROC6, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL) on a 10 arc-minute grid.</p>
+      <p>Eleven bioclimatic measures covering temperature, rainfall and their seasons were standardised and compared with the 1970–2000 climate of 784 cities of over 100,000 people in Europe and around the Mediterranean (Natural Earth). The twin is the closest city to the 10-model average, and each model also casts its own vote. As a check, today’s Leeds matches Leeds first, then Sheffield.</p>
+      <h3 style="margin-top:16px">How the palette was built</h3>
+      <p>Suitability scores are the EU-Trees4F species distribution ensemble (Mauri et al. 2022), averaged over a 3 × 3 grid of cells (about 25 km) around Leeds. Tolerance scores come from Niinemets and Valladares (2006). Record counts are GBIF occurrences within 25 km of each city centre, taken on 5 December 2026.</p>
+    </div>
+    <div>
+      <h3>Read with care</h3>
+      <ul>
+        <li>“Now” is the 1970–2000 average. Leeds has already warmed since then.</li>
+        <li>An 18 km grid misses the urban heat island, so city centres will run hotter than shown.</li>
+        <li>EU-Trees4F is trained on forest inventory plots, and UK coverage is thin. Some trees common in Leeds, such as Scots pine, score lower than real life suggests. Read the direction of change, not the absolute number.</li>
+        <li>Tolerance scores describe species, not cultivars. Pests and diseases, such as ash dieback, are not modelled.</li>
+        <li>Scenarios are matched as SSP2-4.5 to RCP4.5 and SSP5-8.5 to RCP8.5 for the tree models. For the trees, “by 2060” averages the EU-Trees4F 2021–2050 and 2051–2080 periods, “by 2080” is 2051–2080, and “by 2100” is 2081–2110.</li>
+        <li>This is a strategic guide for a palette. It doesn’t replace a soil survey or a site-specific species choice.</li>
+      </ul>
+      <h3 style="margin-top:16px">Sources</h3>
+      <ul>
+        <li><a href="https://www.worldclim.org/data/cmip6/cmip6climate.html">WorldClim 2.1 and CMIP6 downscaled data</a>, Fick and Hijmans (2017)</li>
+        <li><a href="https://doi.org/10.1038/s41597-022-01128-5">EU-Trees4F</a>, Mauri et al. (2022), Scientific Data</li>
+        <li><a href="https://doi.org/10.1890/0012-9615(2006)076[0521:TTSDAW]2.0.CO;2">Tolerance of 806 trees and shrubs</a>, Niinemets and Valladares (2006), Ecological Monographs</li>
+        <li><a href="https://www.gbif.org">GBIF.org</a> occurrence records</li>
+        <li><a href="https://www.naturalearthdata.com">Natural Earth</a> populated places</li>
+      </ul>
+    </div>
+  </div>
+  <footer style="margin-top:32px">Built on 5 December 2026 from free, open data.</footer>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state = {ssp: 'ssp245', per: '2061-2080'};
+const PERL = {'2041-2060': 'By 2060', '2061-2080': 'By 2080', '2081-2100': 'By 2100'};
+const SNAMES = ['Very close', 'Close', 'Similar', 'Fairly different', 'Different', 'Very different'];
+let D = null;
+
+const legend = () => {
+  $('#legend').innerHTML = SNAMES.map((n, i) => `<span><i style="background:var(--k${i})"></i>${n}</span>`).join('');
+};
+
+const sv = $('#map');
+const drawMap = () => {
+  if (!D) return;
+  const key = state.ssp + '_' + state.per, vm = D.vm, sc = D.scenarios[key];
+  const W = sv.clientWidth || 800, k = vm.w / W;
+  const ns = 'vector-effect="non-scaling-stroke"';
+  let h = `<path d="${vm.grat}" fill="none" stroke="var(--rule)" stroke-width=".5" ${ns}/>`;
+  h += `<path d="${vm.land}" fill="var(--k5)"/>`;
+  for (let i = 4; i >= 0; i--) h += `<path d="${vm.bands[key][i]}" fill="var(--k${i})" stroke="var(--k${i})" stroke-width=".4" ${ns}/>`;
+  h += `<path d="${vm.borders}" fill="none" stroke="var(--bg)" stroke-width=".8" stroke-linejoin="round" ${ns}/>`;
+  h += `<path d="${vm.coast}" fill="none" stroke="var(--ink)" stroke-width=".7" stroke-linejoin="round" ${ns}/>`;
+  sc.top.slice(1, 5).forEach(t => { h += `<circle cx="${t.xy[0]}" cy="${t.xy[1]}" r="${3.5 * k}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" ${ns}/>`; });
+  const [lx, ly] = D.leeds_xy, t0 = sc.top[0], [tx, ty] = t0.xy;
+  const mx = (lx + tx) / 2, my = (ly + ty) / 2, dx = tx - lx, dy = ty - ly;
+  const cx = mx - dy * .22, cy = my + dx * .22;
+  h += `<path d="M${lx} ${ly}Q${cx} ${cy} ${tx} ${ty}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" ${ns}/>`;
+  h += `<circle cx="${lx}" cy="${ly}" r="${6 * k}" fill="var(--bg)" stroke="var(--acc)" stroke-width="2.5" ${ns}/>`;
+  h += `<circle cx="${tx}" cy="${ty}" r="${7 * k}" fill="var(--acc)" stroke="var(--bg)" stroke-width="1.5" ${ns}/>`;
+  const fs = (W < 520 ? 13 : 15) * k;
+  const lbl = (t, x, y, a) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" font-weight="600" fill="var(--ink)" stroke="var(--bg)" stroke-width="${4 * k}" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`;
+  h += lbl('Leeds', lx - 11 * k, ly - 9 * k, 'end');
+  h += lbl(t0.name, tx - 12 * k, ty + 5 * k, 'end');
+  sv.setAttribute('viewBox', `0 0 ${vm.w} ${vm.h}`);
+  sv.innerHTML = h;
+};
+const ro = new ResizeObserver(drawMap); ro.observe(sv);
+
+const sign = (v, u) => (v > 0 ? '+' : v < 0 ? '−' : '±') + (u.includes('°') ? Math.abs(v).toFixed(1) : Math.abs(v)) + u;
+const fmtT = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + ' °C';
+
+const panel = () => {
+  const sc = D.scenarios[state.ssp + '_' + state.per], t = sc.top[0], dl = sc.deltas;
+  const pers = Object.keys(PERL), pi = pers.indexOf(state.per);
+  const prev = pi > 0 ? D.scenarios[state.ssp + '_' + pers[pi - 1]].top[0].name : null;
+  $('#plab').textContent = `Closest twin city ${PERL[state.per].toLowerCase()}` + (prev === t.name ? `, unchanged from ${PERL[pers[pi - 1]].slice(3)}` : '');
+  $('#twin').textContent = t.name; $('#cty').textContent = t.country;
+  $('#twin').animate?.([{opacity: .2}, {opacity: 1}], {duration: 400});
+  $('#votes').innerHTML = sc.votes.slice(0, 5).map(([n, c]) => `<div class="vr"><span>${esc(n.split(',')[0])}</span><b style="width:${c / sc.n * 100}%"></b><span>${c}</span></div>`).join('');
+  const [lead, lc] = sc.votes[0], leadName = lead.split(',')[0];
+  const tv = (sc.votes.find(([n]) => n.split(',')[0] === t.name) || [0, 0])[1];
+  const split = lc > tv
+    ? ` Taken one model at a time, ${leadName} gets the most votes (${lc} of ${sc.n}), against ${tv ? tv : 'none'} for ${t.name}.`
+    : '';
+  $('#qual').textContent = (t.d <= D.nn.p90
+    ? `A good match: about as alike as neighbouring cities are today. Runners-up: ${sc.top.slice(1, 4).map(x => x.name).join(', ')}.`
+    : `A weaker match: Leeds’ future climate has no close twin in the region. Runners-up: ${sc.top.slice(1, 4).map(x => x.name).join(', ')}.`) + split;
+  const kf = [['Warmest month, daily high', fmtT(dl.summerMax.fut), sign(dl.summerMax.d, ' °C')],
+    ['Coldest month, nightly low', fmtT(dl.winterMin.fut), sign(dl.winterMin.d, ' °C')],
+    ['Summer rain', sign(dl.summerRain.d, '%'), `${dl.summerRain.now} mm now`],
+    ['Winter rain', sign(dl.winterRain.d, '%'), `${dl.winterRain.now} mm now`]];
+  $('#kf').innerHTML = kf.map(([l, v, s]) => `<div>${l}<strong>${v}</strong>${s}</div>`).join('');
+};
+
+const table = () => {
+  const pers = ['2041-2060', '2061-2080', '2081-2100'];
+  const rows = [['Warmest month, daily high', 'summerMax', 'T'], ['Coldest month, nightly low', 'winterMin', 'T'], ['Annual mean', 'annualMean', 'T'],
+    ['Summer rain (warmest quarter)', 'summerRain', 'R'], ['Winter rain (coldest quarter)', 'winterRain', 'R'], ['Annual rain', 'annualRain', 'R']];
+  $('#ctab thead').innerHTML = `<tr><th>Leeds</th><th>Now</th>${pers.map(p => `<th class="${p === state.per ? 'on' : ''}">${PERL[p]}</th>`).join('')}</tr>`;
+  $('#ctab tbody').innerHTML = rows.map(([l, k, u]) => {
+    const now = D.scenarios[state.ssp + '_' + pers[0]].deltas[k].now;
+    const cells = pers.map(p => {
+      const d = D.scenarios[state.ssp + '_' + p].deltas[k];
+      const main = u === 'T' ? sign(d.d, ' °C') : sign(d.d, '%');
+      const m = v => (v < 0 ? '−' : '') + Math.abs(v);
+      const mt = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+      const rng = u === 'T' ? `${mt(d.lo)} to ${mt(d.hi)}` : `${m(d.lo)} to ${m(d.hi)}%`;
+      return `<td class="v${p === state.per ? ' on' : ''}">${main}<small>${rng}</small></td>`;
+    }).join('');
+    return `<tr><td>${l}</td><td class="v">${u === 'T' ? fmtT(now) : now + ' mm'}</td>${cells}</tr>`;
+  }).join('');
+  $('#tcap').textContent = `Change from the 1970–2000 average, ${state.ssp === 'ssp245' ? 'middle road (SSP2-4.5)' : 'high emissions (SSP5-8.5)'}. Small figures show the range across the 10 climate models.`;
+};
+
+const GROUPS = [
+  ['hold', 'Holding steady', 'Climate suitability in Leeds stays within five points of today, or rises. The backbone of any palette.'],
+  ['pressure', 'Under pressure', 'Suitability falls by five points or more. Use these sparingly, in sheltered, moist spots.'],
+  ['new', 'Newcomers from the twin cities', 'Marginal in Leeds today (below 35) but rising by ten points or more, and still rising by 2095.'],
+  ['both', 'Both-ways specialists', '']
+];
+const YR = {'2041-2060': '2060', '2061-2080': '2080', '2081-2100': '2100'};
+const suitAt = t => {
+  const s = t.suit, r = state.ssp === 'ssp245' ? 'r45' : 'r85';
+  if (state.per === '2041-2060') return (s[r + '_2035'] + s[r + '_2065']) / 2;
+  return s[r + (state.per === '2061-2080' ? '_2065' : '_2095')];
+};
+const groupOf = t => {
+  if (t.group === 'both' || !t.suit) return t.group;
+  const r = state.ssp === 'ssp245' ? 'r45' : 'r85', now = t.suit.now, d = suitAt(t) - now;
+  if (d <= -0.05) return 'pressure';
+  if (now < 0.35 && d >= 0.1 && t.suit[r + '_2095'] >= now + 0.1) return 'new';
+  return 'hold';
+};
+const dots = v => `<span class="dots">${[1, 2, 3, 4, 5].map(i => `<i class="${v >= i - .25 ? 'on' : ''}"></i>`).join('')}</span>`;
+const card = t => {
+  let h = `<article class="card${t.group === 'both' ? ' hi' : ''}"><div><h4>${esc(t.common)}</h4><em>${esc(t.latin)}</em></div><p>${esc(t.note)}</p>`;
+  if (t.suit) {
+    const f = suitAt(t), d = Math.round(f * 100) - Math.round(t.suit.now * 100);
+    const v = [['Now', t.suit.now], [YR[state.per], f]];
+    h += `<div><p class="sub">Climate suitability in Leeds <span class="chg">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d)}</span></p>${v.map(([l, x], i) => `<div class="br"><span>${l}</span><i class="${i ? '' : 'f'}" style="width:${Math.max(x * 100, 1)}%"></i><span>${Math.round(x * 100)}</span></div>`).join('')}</div>`;
+  }
+  if (t.tol) {
+    h += `<div class="tol">${[['Drought', t.tol.drought], ['Wet ground', t.tol.wet], ['Shade', t.tol.shade]].map(([l, x]) => `<span>${l}</span>${dots(x)}<span>${x.toFixed(1)}</span>`).join('')}</div>`;
+  }
+  if (t.rec) {
+    h += `<div class="rec">${[['Leeds', t.rec.leeds], ['Nantes', t.rec.nantes], ['Bordeaux', t.rec.bordeaux]].map(([l, x]) => `<div>${l}<strong>${x.toLocaleString('en-GB')}</strong></div>`).join('')}</div>`;
+  }
+  return h + '</article>';
+};
+const trees = () => {
+  GROUPS[3][2] = `Only ${D.polytolerant} of the ${D.n_tol} temperate trees and shrubs in the Niinemets and Valladares scores rate three or more for drought and 2.5 or more for waterlogging. These trees pass both tests, whatever the scenario.`;
+  $('#groups').innerHTML = GROUPS.map(([g, h, p]) => {
+    const list = D.trees.filter(t => groupOf(t) === g);
+    if (g !== 'both') list.sort((a, b) => (suitAt(b) - b.suit.now) - (suitAt(a) - a.suit.now));
+    if (g === 'pressure') list.reverse();
+    const body = list.length ? `<div class="cards">${list.map(card).join('')}</div>` : `<p class="cap">No trees in this group for this scenario.</p>`;
+    return `<div><div class="gh"><h3>${h} <span class="n">${list.length}</span></h3><p>${p}</p></div>${body}</div>`;
+  }).join('') + `<p class="cap">Bottom row on each card: GBIF records within 25 km of each city centre, a rough guide to where a tree is already growing and being noticed.</p>`;
+};
+const words = () => {
+  const yr = YR[state.per], sc = D.scenarios[state.ssp + '_' + state.per], t = sc.top[0];
+  const road = state.ssp === 'ssp245' ? 'on a middle-road emissions path' : 'on a high-emissions path';
+  $('h1').textContent = `Leeds in ${yr}`;
+  $('.lead').textContent = `Leeds’ climate is moving south${t.lon > 15 ? ' and east' : ''}. By ${yr}, ${road}, it will most resemble today’s ${t.name}${t.country !== 'France' ? ' in ' + t.country : ''}. The trees we plant this decade will grow up in that climate.`;
+  $('#streetyr').textContent = yr;
+  $('#lat').textContent = `${t.name} sits about ${(53.8 - t.lat).toFixed(1)}° further south`;
+  $('#palh').textContent = `The ${yr} tree palette`;
+  $('#palp').textContent = `Twenty-eight trees in four groups. The three climate groups are re-sorted for ${yr} on the ${state.ssp === 'ssp245' ? 'middle road' : 'high-emissions path'}, using the EU-Trees4F model. Tolerance scores run from one (poor) to five (excellent).`;
+};
+
+const render = () => { words(); panel(); table(); trees(); drawMap(); };
+const seg = (id, k) => $(id).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state[k] = b.dataset.v;
+  $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (D) render();
+});
+seg('#per', 'per'); seg('#ssp', 'ssp');
+$('#per').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state.per));
+
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { legend(); drawMap(); });
+new MutationObserver(() => { legend(); drawMap(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
+(async () => {
+  legend();
+  try {
+    const res = await fetch('data.json');
+    const reader = res.body.getReader(); const chunks = []; let n = 0;
+    for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); n += value.length; $('#load').textContent = `Loading the map… ${Math.round(n / 1024)} KB`; }
+    const buf = new Uint8Array(n); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+    D = JSON.parse(new TextDecoder().decode(buf));
+    $('#load').remove();
+    if (document.fonts) document.fonts.ready.then(drawMap);
+    render();
+  } catch (e) { $('#load').textContent = 'The climate data could not load. Refresh the page to try again.'; }
+})();
+}
+</script>
+</body>
+</html>
